@@ -1,0 +1,9 @@
+{
+  "install": "./scripts/tailscale/install.sh",
+  "terminals": [
+    {
+      "name": "tailscale",
+      "command": "./scripts/tailscale/start.sh"
+    }
+  ]
+}

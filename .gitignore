@@ -1,0 +1,11 @@
+# Local environment variables and secrets (never commit)
+.env
+.env.*
+!.env.example
+
+# Local Tailscale state, sockets, and logs
+tailscale-state/
+tailscaled.state
+tailscaled.state.*
+tailscaled.log*
+*.sock
