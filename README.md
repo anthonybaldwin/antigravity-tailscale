@@ -1,3 +1,6 @@
+> [!Warning]
+> This has not been tested. Use at your own risk.
+
 # Antigravity Tailscale
 
 Connects Google Antigravity Remote Agents to a Tailscale tailnet using userspace networking (`127.0.0.1:1055` HTTP/SOCKS5 proxy).
