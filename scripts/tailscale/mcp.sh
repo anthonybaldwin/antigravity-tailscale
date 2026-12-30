@@ -28,8 +28,11 @@ if [ "${CONNECTED}" -ne 1 ]; then
   exit 1
 fi
 
+# Dependabot updates the version in package.json.
+VERSION="$(node -p 'require(process.argv[1]).dependencies["mcp-remote"]' "$(cd "$(dirname "$0")" && pwd)/package.json")"
+
 # Only mcp-remote uses the proxy, not npx. It expands MCP_TOKEN itself, keeping it out of the process list.
-exec npx -y --package=mcp-remote@0.21.1 -- \
+exec npx -y --package="mcp-remote@${VERSION}" -- \
   env HTTPS_PROXY="${PROXY_URL}" https_proxy="${PROXY_URL}" NO_PROXY= no_proxy= \
   mcp-remote "${MCP_URL}" --transport http-only --enable-proxy --no-oauth \
   --header 'Authorization: Bearer ${MCP_TOKEN}'
