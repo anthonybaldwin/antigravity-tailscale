@@ -3,7 +3,7 @@
 
 # Cloud Agent Tailscale
 
-Similar to the [Tailscale integration](https://tailscale.com/blog/codex-cloud-tailscale) offered by [Codex Cloud](https://developers.openai.com/codex/cloud), this connects [Antigravity Remote Agents](https://antigravity.google/docs/remote-agents/) and [Claude Code cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web) to a [Tailscale](https://tailscale.com/) tailnet using [userspace networking](https://tailscale.com/docs/concepts/userspace-networking) (`127.0.0.1:1055` HTTP/SOCKS5 proxy) via [`.agents/environment.json`](./.agents/environment.json) or [`.claude/settings.json`](./.claude/settings.json), [`scripts/tailscale/`](./scripts/tailscale/), and [`AGENTS.md`](./AGENTS.md).
+Similar to the [Tailscale integration](https://tailscale.com/blog/codex-cloud-tailscale) offered by [Codex Cloud](https://developers.openai.com/codex/cloud), this connects [Antigravity Remote Agents](https://antigravity.google/docs/remote-agents/) and [Claude Code cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web) to a [Tailscale](https://tailscale.com/) tailnet as [ephemeral nodes](https://tailscale.com/docs/features/ephemeral-nodes) using [userspace networking](https://tailscale.com/docs/concepts/userspace-networking) (`127.0.0.1:1055` HTTP/SOCKS5 proxy) via [`.agents/environment.json`](./.agents/environment.json) or [`.claude/settings.json`](./.claude/settings.json), [`scripts/tailscale/`](./scripts/tailscale/), and [`AGENTS.md`](./AGENTS.md).
 
 ## Tailscale Setup
 
