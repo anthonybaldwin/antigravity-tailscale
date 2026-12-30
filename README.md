@@ -7,18 +7,18 @@ Similar to the [Tailscale integration](https://tailscale.com/blog/codex-cloud-ta
 
 ## Tailscale Setup
 
-Example [ACL policy](https://tailscale.com/docs/features/access-control/acls) restricting `tag:cloud-agent` to `100.64.0.10:8080`:
+Example [grants](https://tailscale.com/docs/reference/syntax/grants) policy restricting `tag:cloud-agent` to `100.64.0.10:8080`:
 
 ```jsonc
 {
   "tagOwners": {
     "tag:cloud-agent": ["autogroup:admin"]
   },
-  "acls": [
+  "grants": [
     {
-      "action": "accept",
       "src": ["tag:cloud-agent"],
-      "dst": ["100.64.0.10:8080"]
+      "dst": ["100.64.0.10"],
+      "ip": ["tcp:8080"]
     }
   ],
   "tests": [
