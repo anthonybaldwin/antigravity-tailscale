@@ -40,6 +40,11 @@ Every environment needs:
 - **Environment variable:** `TS_AUTHKEY` — `tskey-auth-...` (see [`.env.example`](./.env.example))
 - **Allowed outbound domain:** `*.tailscale.com`
 
+Optionally, to connect an HTTPS MCP server on your tailnet (via [`.agents/mcp_config.json`](./.agents/mcp_config.json) or [`.mcp.json`](./.mcp.json)):
+
+- **Environment variables:** `MCP_URL` and `MCP_TOKEN` (sent as a bearer token)
+- **Allowed outbound domain:** `registry.npmjs.org`
+
 Where to set them:
 
 - **Antigravity:** [Project Settings > Environment > Environment variables](https://antigravity.google/docs/remote-agents/#network-secrets-and-environment-variables) and [sandbox](https://antigravity.google/docs/sandbox/) egress

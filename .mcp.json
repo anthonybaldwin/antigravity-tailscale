@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "tailnet": {
+      "command": "${CLAUDE_PROJECT_DIR:-.}/scripts/tailscale/mcp.sh"
+    }
+  }
+}
