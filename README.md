@@ -1,5 +1,5 @@
 > [!Warning]
-> This has not been tested. Use at your own risk.
+> Tested with Claude Code, but not with Antigravity. Use at your own risk.
 
 # Cloud Agent Tailscale
 
