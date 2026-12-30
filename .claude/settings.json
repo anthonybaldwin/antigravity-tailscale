@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ \"$CLAUDE_CODE_REMOTE\" != true ] || [ -z \"$TS_AUTHKEY\" ] || { cd \"$CLAUDE_PROJECT_DIR/scripts/tailscale\" && ./install.sh && ./start.sh --background; }",
+            "timeout": 240
+          }
+        ]
+      }
+    ]
+  }
+}

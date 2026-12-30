@@ -32,6 +32,7 @@ probe_via_proxy() {
   curl -sS -o /dev/null \
     -w "%{http_code}" \
     --proxy "${proxy_url}" \
+    --noproxy "" \
     --connect-timeout 10 \
     --max-time 20 \
     "${TARGET_URL}"
@@ -55,6 +56,6 @@ fi
 
 cat >&2 <<EOF
 [tailscale-check] Error: could not reach ${TARGET_URL} via ${HTTP_PROXY_URL} or ${SOCKS_PROXY_URL}.
-Check that the target host is online in 'tailscale status' above and your Tailscale ACL permits tag:antigravity-agent to reach its IP and port.
+Check that the target host is online in 'tailscale status' above and your Tailscale ACL permits tag:cloud-agent to reach its IP and port.
 EOF
 exit 1

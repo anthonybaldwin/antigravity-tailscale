@@ -16,8 +16,7 @@ PROXY_ADDR="localhost:1055"
 if [ -z "${TS_AUTHKEY:-}" ]; then
   cat <<'EOF'
 [tailscale-start] TS_AUTHKEY is not set; skipping Tailscale startup.
-Configure TS_AUTHKEY in Antigravity Remote Agents under:
-  Project Settings > Environment > Environment variables
+Configure TS_AUTHKEY in your environment's settings (see README.md).
 EOF
   exit 0
 fi
@@ -27,6 +26,26 @@ if ! command -v tailscaled >/dev/null 2>&1 || ! command -v tailscale >/dev/null 
 [tailscale-start] Error: tailscale/tailscaled binaries not found on PATH or in $HOME/.local/bin.
 Run ./scripts/tailscale/install.sh first (and verify outbound egress to pkgs.tailscale.com is allowed).
 EOF
+  exit 1
+fi
+
+# With --background, rerun detached and return once connected; no-op if already running.
+if [ "${1:-}" = "--background" ]; then
+  if pgrep -x tailscaled >/dev/null; then
+    exit 0
+  fi
+  LOG_PATH="/tmp/tailscale-start.log"
+  setsid "$0" >"${LOG_PATH}" 2>&1 </dev/null &
+  START_PID=$!
+  for _ in $(seq 1 45); do
+    if tailscale --socket="${SOCKET_PATH}" status >/dev/null 2>&1; then
+      echo "[tailscale-start] Connected to tailnet."
+      exit 0
+    fi
+    kill -0 "${START_PID}" 2>/dev/null || break
+    sleep 1
+  done
+  echo "[tailscale-start] Error: Tailscale did not connect; see ${LOG_PATH}." >&2
   exit 1
 fi
 
@@ -64,7 +83,7 @@ NODE_SUFFIX="$(hostname | tr -cd '[:alnum:]-' | cut -c1-12)"
 if [ -z "${NODE_SUFFIX}" ]; then
   NODE_SUFFIX="agent"
 fi
-NODE_HOSTNAME="agy-remote-${NODE_SUFFIX}"
+NODE_HOSTNAME="cloud-agent-${NODE_SUFFIX}"
 
 echo "[tailscale-start] Starting tailscaled in userspace-networking mode (proxy: ${PROXY_ADDR})..."
 if command -v setsid >/dev/null 2>&1; then
@@ -113,8 +132,8 @@ if ! tailscale --socket="${SOCKET_PATH}" up \
 [tailscale-start] Error: failed to connect to Tailscale (not retrying).
 Possible causes:
   1. Sandbox egress controls blocked outbound connections to Tailscale coordination/DERP servers
-     (e.g., controlplane.tailscale.com, *.tailscale.com). Check your project's allowed egress hosts.
-  2. TS_AUTHKEY is invalid, expired, revoked, or its tag (e.g., tag:antigravity-agent) is not
+     (see README.md). Check your environment's allowed egress hosts.
+  2. TS_AUTHKEY is invalid, expired, revoked, or its tag (e.g., tag:cloud-agent) is not
      defined in your tailnet's ACL tagOwners policy.
 EOF
   exit 1

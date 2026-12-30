@@ -1,29 +1,29 @@
 > [!Warning]
 > This has not been tested. Use at your own risk.
 
-# Antigravity Tailscale
+# Cloud Agent Tailscale
 
-Similar to the [Tailscale integration](https://tailscale.com/blog/codex-cloud-tailscale) offered by [Codex Cloud](https://developers.openai.com/codex/cloud), this connects [Antigravity Remote Agents](https://antigravity.google/docs/remote-agents/) to a [Tailscale](https://tailscale.com/) tailnet using [userspace networking](https://tailscale.com/docs/concepts/userspace-networking) (`127.0.0.1:1055` HTTP/SOCKS5 proxy) via [`.agents/environment.json`](./.agents/environment.json), [`scripts/tailscale/`](./scripts/tailscale/), and [`AGENTS.md`](./AGENTS.md).
+Similar to the [Tailscale integration](https://tailscale.com/blog/codex-cloud-tailscale) offered by [Codex Cloud](https://developers.openai.com/codex/cloud), this connects [Antigravity Remote Agents](https://antigravity.google/docs/remote-agents/) and [Claude Code cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web) to a [Tailscale](https://tailscale.com/) tailnet using [userspace networking](https://tailscale.com/docs/concepts/userspace-networking) (`127.0.0.1:1055` HTTP/SOCKS5 proxy) via [`.agents/environment.json`](./.agents/environment.json) or [`.claude/settings.json`](./.claude/settings.json), [`scripts/tailscale/`](./scripts/tailscale/), and [`AGENTS.md`](./AGENTS.md).
 
 ## Tailscale Setup
 
-Example [ACL policy](https://tailscale.com/docs/features/access-control/acls) restricting `tag:antigravity-agent` to `100.64.0.10:8080`:
+Example [ACL policy](https://tailscale.com/docs/features/access-control/acls) restricting `tag:cloud-agent` to `100.64.0.10:8080`:
 
 ```jsonc
 {
   "tagOwners": {
-    "tag:antigravity-agent": ["autogroup:admin"]
+    "tag:cloud-agent": ["autogroup:admin"]
   },
   "acls": [
     {
       "action": "accept",
-      "src": ["tag:antigravity-agent"],
+      "src": ["tag:cloud-agent"],
       "dst": ["100.64.0.10:8080"]
     }
   ],
   "tests": [
     {
-      "src": "tag:antigravity-agent",
+      "src": "tag:cloud-agent",
       "accept": ["100.64.0.10:8080"],
       "deny": ["100.64.0.10:22", "100.64.0.20:443"]
     }
@@ -31,15 +31,19 @@ Example [ACL policy](https://tailscale.com/docs/features/access-control/acls) re
 }
 ```
 
-Generate a **reusable, ephemeral, pre-authorized** [auth key](https://tailscale.com/docs/features/access-control/auth-keys) tagged `tag:antigravity-agent`.
+Generate a **reusable, ephemeral, pre-authorized** [auth key](https://tailscale.com/docs/features/access-control/auth-keys) tagged `tag:cloud-agent`.
 
-## Antigravity Configuration
+## Environment Configuration
 
-Set under [**Project Settings > Environment > Environment variables**](https://antigravity.google/docs/remote-agents/#network-secrets-and-environment-variables):
+Every environment needs:
 
-- `TS_AUTHKEY` — `tskey-auth-...` (see [`.env.example`](./.env.example))
+- **Environment variable:** `TS_AUTHKEY` — `tskey-auth-...` (see [`.env.example`](./.env.example))
+- **Allowed outbound domain:** `*.tailscale.com`
 
-Outbound [sandbox](https://antigravity.google/docs/sandbox/) egress must allow `pkgs.tailscale.com` and `*.tailscale.com`.
+Where to set them:
+
+- **Antigravity:** [Project Settings > Environment > Environment variables](https://antigravity.google/docs/remote-agents/#network-secrets-and-environment-variables) and [sandbox](https://antigravity.google/docs/sandbox/) egress
+- **Claude Code:** [cloud environment](https://code.claude.com/docs/en/cloud-environments) menu > Edit > Environment variables and Network access
 
 ## Verify
 

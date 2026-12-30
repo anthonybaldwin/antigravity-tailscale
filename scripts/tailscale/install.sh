@@ -52,9 +52,8 @@ print_egress_diagnostic() {
   cat >&2 <<EOF
 [tailscale-install] Error: unable to reach ${PKGS_BASE_URL}.
 Outbound HTTPS access to pkgs.tailscale.com may be blocked by sandbox egress controls.
-Ensure your Antigravity Remote Agent environment permits outbound traffic to:
-  - pkgs.tailscale.com (static binary download)
-  - controlplane.tailscale.com, *.tailscale.com (Tailscale coordination & DERP relays)
+Ensure your environment permits outbound traffic to:
+  - *.tailscale.com (binary download, coordination & DERP relays)
 EOF
 }
 
