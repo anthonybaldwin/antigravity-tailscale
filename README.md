@@ -43,7 +43,9 @@ Every environment needs:
 Optionally, to connect an HTTPS MCP server on your tailnet (via [`.agents/mcp_config.json`](./.agents/mcp_config.json) or [`.mcp.json`](./.mcp.json)):
 
 - **Environment variables:** `MCP_URL` and `MCP_TOKEN` (sent as a bearer token)
-- **Allowed outbound domain:** `registry.npmjs.org`
+- **Allowed outbound domain:** `registry.npmjs.org` (Claude Code: **Allow package managers**, on by default)
+
+[`mcp.sh`](./scripts/tailscale/mcp.sh) uses `npx` to download [`mcp-remote`](https://github.com/punkpeye/mcp-remote), a third-party bridge that connects the agent to `MCP_URL` through the Tailscale proxy. It handles `MCP_TOKEN`, so its version is pinned in [`package.json`](./scripts/tailscale/package.json).
 
 Where to set them:
 
