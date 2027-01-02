@@ -6,6 +6,17 @@ set -euo pipefail
 INSTALL_DIR="${HOME}/.local/bin"
 PKGS_BASE_URL="https://pkgs.tailscale.com/stable"
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+preinstall_mcp_remote() {
+  if [ -f "${SCRIPT_DIR}/package.json" ] && [ ! -x "${SCRIPT_DIR}/node_modules/.bin/mcp-remote" ]; then
+    if command -v npm >/dev/null 2>&1; then
+      echo "[tailscale-install] Pre-installing mcp-remote in ${SCRIPT_DIR}..."
+      npm --prefix "${SCRIPT_DIR}" install --no-audit --no-fund --silent >/dev/null 2>&1 || true
+    fi
+  fi
+}
+
 ensure_path_configured() {
   local bashrc="${HOME}/.bashrc"
   local export_line='export PATH="$HOME/.local/bin:$PATH"'
@@ -19,11 +30,13 @@ ensure_path_configured() {
 
 if [ -x "${INSTALL_DIR}/tailscale" ] && [ -x "${INSTALL_DIR}/tailscaled" ]; then
   ensure_path_configured
+  preinstall_mcp_remote
   echo "[tailscale-install] tailscale and tailscaled already installed in ${INSTALL_DIR}."
   exit 0
 fi
 
 if command -v tailscale >/dev/null 2>&1 && command -v tailscaled >/dev/null 2>&1; then
+  preinstall_mcp_remote
   echo "[tailscale-install] tailscale and tailscaled already available on PATH."
   exit 0
 fi
@@ -124,3 +137,5 @@ install -m 0755 "${EXTRACTED_DIR}/tailscaled" "${INSTALL_DIR}/tailscaled"
 ensure_path_configured
 
 echo "[tailscale-install] Installed $("${INSTALL_DIR}/tailscale" --version | head -n 1) to ${INSTALL_DIR}."
+
+preinstall_mcp_remote
