@@ -1,5 +1,5 @@
 > [!Warning]
-> Tested with Claude Code, but not with Antigravity. Use at your own risk.
+> Tested end-to-end with Claude Code. On Antigravity Remote Agents, `.agents/environment.json` and `scripts/tailscale/install.sh` are verified, while live tailnet join (`TS_AUTHKEY` / `start.sh`) has not yet been end-to-end tested. Use at your own risk.
 
 # Cloud Agent Tailscale
 
@@ -43,7 +43,7 @@ Every environment needs:
 Optionally, to connect an HTTPS MCP server on your tailnet (via [`.agents/mcp_config.json`](./.agents/mcp_config.json) or [`.mcp.json`](./.mcp.json)):
 
 - **Environment variables:** `MCP_URL` and `MCP_TOKEN` (sent as a bearer token)
-- **Allowed outbound domain:** `registry.npmjs.org` (Claude Code: **Allow package managers**, on by default; Antigravity: unknown for now, including whether remote agents load `mcp_config.json`)
+- **Allowed outbound domain:** `registry.npmjs.org` (Claude Code: **Allow package managers**, on by default; Antigravity Remote Agents: verified that repository `.agents/mcp_config.json` is not auto-loaded yet—call `scripts/tailscale/mcp.sh` or invoke your MCP endpoint directly over `127.0.0.1:1055`, or use [Network Secrets](https://antigravity.google/docs/remote-agents/#network-secrets-and-environment-variables) for proxy-injected headers on HTTPS endpoints)
 
 [`mcp.sh`](./scripts/tailscale/mcp.sh) uses `npx` to download [`mcp-remote`](https://github.com/punkpeye/mcp-remote), a third-party bridge that connects the agent to `MCP_URL` through the Tailscale proxy. It handles `MCP_TOKEN`, so its version is pinned in [`package.json`](./scripts/tailscale/package.json).
 
